@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b35">
+  <meta name="description" content="Une visite interactive du Musée des mémoires éphémères.">
+  <title>Musée des mémoires éphémères</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <section id="intro" class="intro">
+      <div class="intro-frame">
+        <div class="intro-ornament">✧  MUSEUM • MMXXVI  ✧</div>
+        <div class="intro-clock"><span></span><i></i><b></b></div>
+        <p class="eyebrow">CABINET DE CURIOSITÉS • MUSÉE AUTOBIOGRAPHIQUE</p>
+        <h1>Musée des<br><em>mémoires éphémères</em></h1>
+        <p class="intro-copy">Un voyage à travers les spectacles, les sons et les images qui laissent une trace.</p>
+        <button id="enterBtn" class="gold-button">Entrer dans le musée <span>↗</span></button>
+        <div class="intro-foot">OUVERT AUX CURIEUX · VISITE LIBRE</div>
+      </div>
+    </section>
+
+    <main id="museum" class="museum hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✧</span><span>MUSÉE DES<br><b>MÉMOIRES ÉPHÉMÈRES</b></span></div>
+        <div class="location"><small>VOUS ÊTES DANS</small><strong id="roomName">Le Grand Hall</strong></div>
+        <div class="top-actions">
+          <button id="mapToggle" class="icon-button" title="Ouvrir le plan">⌖ <span>Plan</span></button>
+          <button id="inventoryToggle" class="icon-button" title="Mes découvertes">✧ <span>Collection</span><b id="discoveryCount">0</b></button>
+          <button id="soundToggle" class="icon-button" title="Activer ou couper l'ambiance">♫ <span id="soundLabel">Son : non</span></button>
+          <button id="helpToggle" class="icon-button" title="Commandes">?</button>
+        </div>
+      </header>
+
+      <section class="view-shell" aria-label="Vue immersive du musée">
+        <div class="view-topline">
+          <div class="breadcrumb" id="breadcrumb">GRAND HALL <span>•</span> ROTONDE CENTRALE</div>
+          <div class="view-hint" id="viewHint">Glissez pour regarder autour de vous</div>
+        </div>
+        <div id="scene" class="scene" tabindex="0" aria-label="Scène du musée. Utilisez les flèches gauche et droite pour regarder et les portes pour changer de salle.">
+          <div class="ceiling"></div>
+          <div class="back-wall">
+            <div class="wall-arch arch-one"></div><div class="wall-arch arch-two"></div>
+            <div class="wall-window"></div>
+            <div class="wall-clock"><span></span></div>
+            <div class="wall-title" id="sceneTitle">GRAND HALL</div>
+            <div class="wall-subtitle" id="sceneSubtitle">LE CŒUR DU MUSÉE</div>
+            <div class="wall-sconces"><i></i><i></i><i></i></div>
+          </div>
+          <div class="left-wall"></div><div class="right-wall"></div>
+          <div class="floor"><div class="floor-medallion"></div><div class="floor-lines"></div></div>
+          <div class="room-decor" id="roomDecor"></div>
+          <div class="hotspot-layer" id="hotspots"></div>
+          <div class="door-row" id="doors"></div>
+          <div class="look-arrow left" id="lookLeft">‹</div><div class="look-arrow right" id="lookRight">›</div>
+          <div class="scene-caption" id="sceneCaption">Une rotonde monumentale où convergent les ailes du musée.</div>
+        </div>
+        <div class="view-controls">
+          <button id="prevRoom" class="nav-button">← Salle précédente</button>
+          <div class="orientation"><span>◈</span> EXPLORATION LIBRE <span>◈</span></div>
+          <button id="hallBtn" class="nav-button">Retour au Grand Hall ⌂</button>
+          <button id="nextRoom" class="nav-button">Salle suivante →</button>
+        </div>
+      </section>
+
+      <aside class="bottom-dock">
+        <div><small>PARCOURS</small><strong id="progressText">0 salle visitée</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="dock-collection"><span id="seenText">0 / 132 objets découverts</span><button id="dockMap">Consulter le plan ↗</button></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="mapPanel" class="overlay hidden">
+    <div class="panel map-card">
+      <div class="panel-head"><div><small>ORIENTATION</small><h2>Plan du musée</h2></div><button class="close-button" data-close="mapPanel">×</button></div>
+      <p class="panel-intro">Choisissez une salle sur le plan pour vous y rendre directement.</p>
+      <div class="map-wrap">
+        <img src="assets/plan-architectural.png" alt="Plan architectural du musée Art déco">
+        <svg id="mapHotspots" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-label="Salles interactives du plan"></svg>
+      </div>
+      <div class="map-legend"><span>● Salle visitée</span><span>◆ Salle actuelle</span><span>○ À découvrir</span></div>
+    </div>
+  </div>
+
+  <div id="objectPanel" class="overlay hidden">
+    <article class="panel object-card">
+      <button class="close-button object-close" data-close="objectPanel">×</button>
+      <div class="object-art" id="objectArt"><div class="artifact-symbol">✧</div></div>
+      <div class="object-info">
+        <small id="objectCategory">COLLECTION</small>
+        <h2 id="objectTitle">Titre de l'œuvre</h2>
+        <div class="object-artist" id="objectArtist"></div>
+        <div class="object-divider"></div>
+        <p id="objectDescription"></p>
+        <div id="objectReserve" class="reserve-note hidden"></div>
+        <div id="objectSources" class="source-note hidden"></div>
+        <div class="object-actions"><button id="markSeen" class="gold-button">Marquer comme découvert ✧</button><span id="seenBadge" class="seen-badge hidden">DÉCOUVERT</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div id="inventoryPanel" class="overlay hidden">
+    <div class="panel inventory-card">
+      <div class="panel-head"><div><small>JOURNAL DU VISITEUR</small><h2>Mes découvertes</h2></div><button class="close-button" data-close="inventoryPanel">×</button></div>
+      <p class="panel-intro">Les objets consultés pendant cette visite sont conservés sur cet appareil.</p>
+      <div class="inventory-stats" id="inventoryStats"></div>
+      <div id="inventoryList" class="inventory-list"></div>
+    </div>
+  </div>
+
+  <div id="helpPanel" class="overlay hidden">
+    <div class="panel help-card">
+      <div class="panel-head"><div><small>MODE D'EMPLOI</small><h2>Se déplacer dans le musée</h2></div><button class="close-button" data-close="helpPanel">×</button></div>
+      <div class="help-grid">
+        <div><b>Regarder autour de soi</b><p>Maintenez le clic et faites glisser la vue, ou utilisez les flèches ← et →.</p></div>
+        <div><b>Découvrir une œuvre</b><p>Survolez un objet avec la souris ou touchez-le sur écran tactile pour ouvrir son cartel.</p></div>
+        <div><b>Changer de salle</b><p>Cliquez sur une porte au fond de la salle ou choisissez une pièce sur le plan.</p></div>
+        <div><b>Se repérer</b><p>Le plan, le journal des découvertes et le retour au Grand Hall restent accessibles à tout moment.</p></div>
+      </div>
+      <p class="small-note">La progression est enregistrée localement dans le navigateur. Aucun compte n'est nécessaire.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
